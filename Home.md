@@ -64,3 +64,20 @@ public IEnumerable<IDataFilter> GetFilters()
     return [NameOrdering];
 }
 ```
+
+# ENG
+
+SKitLs.Data.Core is a comprehensive C# library designed for seamless data management. It introduces data banks, specialized classes for encapsulating large volumes of data, which are all managed under a single access point called the DataManager. The library ensures the uniqueness of data entries through automatic ID assignment and supports automatic data reading and writing using the Reader/Writer classes. Additionally, DataManager enables automatic notifications via events when data is modified, allowing subscribed methods to respond promptly to changes.
+
+Features:
+
+    Automatic ID Assignment: Ensures unique identifiers for data entries.
+    Data Uniqueness: Maintains the uniqueness of data across data banks.
+    Automatic Persistence: Automatically reads and saves data when changes occur using Reader/Writer classes.
+    Event Notification System: Notifies subscribed methods of data changes in real-time.
+
+Usage Scenarios:
+
+    Ideal for applications requiring robust data management solutions.
+    Perfect for systems where automatic data persistence and event-driven updates are crucial.
+    Suitable for developers looking to simplify data handling in their applications.
