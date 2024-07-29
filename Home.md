@@ -150,7 +150,7 @@ The .IdGenerator namespace in the SKitLs.Data.Core library provides a framework 
 
 ## Key Features (GI)
 
-- Flexible ID Generation: Supports multiple types of identifiers, including long integers and GUIDs, allowing developers to choose the most suitable ID type for their data models (see how to extend functionality and implement id generator [here]()).
+- Flexible ID Generation: Supports multiple types of identifiers, including long integers and GUIDs, allowing developers to choose the most suitable ID type for their data models (see how to extend functionality and implement id generator [here](https://github.com/SKitLs-dev/SKitLs.Data.Core/wiki/Code-Examples#Customizing-ID-Generation)).
 - Default ID Management: Provides methods to retrieve default identifier values and check if a given identifier is the default, ensuring consistent ID handling.
 - Unique ID Generation: Ensures that each generated ID is unique, preventing conflicts and maintaining data integrity across data banks.
 
@@ -195,4 +195,4 @@ _[Back to contents](#Contents)_
 
 # Code Examples
 
-
+Code Examples could be found [here](https://github.com/SKitLs-dev/SKitLs.Data.Core/wiki/Code-Examples).
