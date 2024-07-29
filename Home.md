@@ -3,9 +3,22 @@ _Package version wiki update: 1.0.0_
 SKitLs.Data.Core is a comprehensive C# library designed for seamless data management. It introduces data banks, specialized classes for encapsulating large volumes of data, which are all managed under a single access point called the `DataManager`. The library ensures the uniqueness of data entries through automatic ID assignment and supports automatic data reading and writing using the [Reader/Writer classes](https://github.com/SKitLs-dev/SKitLs.Data.IO). Additionally, `DataManager` enables automatic notifications via events when data is modified, allowing subscribed methods to respond promptly to changes.
 
 # Contents
-Features
-Usage Scenarios
-Namespaces review
+- [Features](#Features)
+- [Usage Scenarios](#Usage-Scenarios)
+- [Namespaces review](#Namespaces-review)
+- [DataManager](#DataManager)
+  - [Key Features](#Key-Features-DM)
+  - [Interface: IDataManager](#Interface-IDataManager)
+  - [Additional Details](#Additional-Details)
+- [Data Banks](#Data-Banks)
+  - [Key Features](#Key-Features-DB)
+  - [Components](#Components-DB)
+  - [Customization](#Customization)
+- [Generating Ids](#Generating-Ids)
+  - [Key Features](#Key-Features-GI)
+  - [Components](#Components-GI)
+- _[View and Display (Beta)](#View-and-Display-Beta)_
+- [Code Examples](#Code-Examples)
 
 
 # Features
@@ -42,7 +55,7 @@ _[Back to contents](#Contents)_
 
 The `DataManager : IDataManager` class serves as the central hub for managing various data banks within the SKitLs.Data.Core library. It is designed to simplify data handling by providing a unified interface for data storage, retrieval, and manipulation. The `DataManager` ensures the uniqueness of data entries through automatic ID assignment and supports automatic data reading and writing using external Reader/Writer classes. Additionally, it allows for automatic notifications via events when data is modified, enabling subscribed methods to respond promptly to changes.
 
-## Key Features
+## Key Features (DM)
 
 - Centralized Data Management: The `DataManager` consolidates multiple data banks under a single access point, making it easier to manage and interact with different data sets.
 - Automatic ID Assignment: Ensures the uniqueness of data entries by automatically assigning IDs to each entry.
@@ -76,13 +89,13 @@ _[Back to contents](#Contents)_
 
 The .Banks namespace in the SKitLs.Data.Core library is dedicated to the management and organization of data entities within data banks. This namespace provides a robust framework for handling data entities through a structured and extensible approach.
 
-## Key Features
+## Key Features (DB)
 
 - Data Management: The core functionality of this namespace revolves around managing data entities with specific ID and data types. It provides methods to initialize, read, write, and manage these entities efficiently.
 - `DataBankBase`: An abstract base class that lays the foundation for data banks, defining essential operations such as initialization, data retrieval, and data update mechanisms. It ensures that derived classes implement specific methods for data handling.
 - `DataBank<TId, TData>`: A concrete implementation of the `DataBankBase` class, tailored to manage data with specific ID and data types. It offers additional customization by allowing the specification of [ID generators](#Generating-Ids), [data readers, and data writers](https://github.com/SKitLs-dev/SKitLs.Data.IO), along with strategies for data dropping.
 
-## Components
+## Components (DB)
 
 ### DataBankBase
 
@@ -112,7 +125,7 @@ public delegate void DataBankCollectionUpdatedHandler(int affectedRows);
 public delegate void DataBankCollectionUpdatedHandler<TId, TData>(IEnumerable<TData> updatedElements) where TId : notnull, IEquatable<TId>, IComparable<TId> where TData : ModelDso<TId>;
 ```
 
-### Customization:
+### Customization
 
 Allows extensive customization through the use of generic types for ID and data, ensuring compatibility with various data models.
 
@@ -135,13 +148,13 @@ _[Back to contents](#Contents)_
 
 The .IdGenerator namespace in the SKitLs.Data.Core library provides a framework for generating and managing unique identifiers. This namespace is essential for ensuring the integrity and uniqueness of data entries within the data banks, accommodating various types of identifiers and offering flexibility in how IDs are created and handled.
 
-## Key Features
+## Key Features (GI)
 
 - Flexible ID Generation: Supports multiple types of identifiers, including long integers and GUIDs, allowing developers to choose the most suitable ID type for their data models (see how to extend functionality and implement id generator [here]()).
 - Default ID Management: Provides methods to retrieve default identifier values and check if a given identifier is the default, ensuring consistent ID handling.
 - Unique ID Generation: Ensures that each generated ID is unique, preventing conflicts and maintaining data integrity across data banks.
 
-## Components
+## Components (GI)
 
 - IIdGenerator<TId>:
 
@@ -175,63 +188,11 @@ _[Back to contents](#Contents)_
 
 # View and Display _(Beta)_
 
+_No more info at the moment. The work is still in progress._
+
 _[Back to contents](#Contents)_
 
 
-## Init Data
+# Code Examples
 
-```C#
-DataManager = new DataManager();
-DbContext = new App_DbContext();
-
-var fooBank = new DataBank<long, FooModelDso>(new DbReader<FooModelDso>(DbContext), new DbWriter<FooModelDso, long>(DbContext), "Название", "Описание")
-{
-    IdGenerator = new ConstantLongIdGen(DefaultLongId = -1),
-    NewInstanceGenerator = () => new FooModelDso(),
-};
-DataManager.Add(fooBank);
-await DataManager.InitializeAsync(); // DataManager.Initialize();
-```
-
-```C#
-var bank = DataHelper.DataManager.ResolveBank<long, FooModelDso>();
-bank.AddNSave(data);
-bank.DropNSave(e.Argument);
-
-// New Object
-Bank.BuildNewObject()
-```
-
-## Explorable
-```C#
-public ExplorableEnum<object> Explorable { get; set; }
-
-// ...
-
-Explorable = new ExplorableEnum<object>(Bank.GetReadonlyObjects);
-foreach (var f in DataPresentHeader.GetFilters())
-{
-    Explorable.AddFilter(f);
-}
-Explorable.FiltersChanged += (s, e) =>
-{
-    OnPropertyChanged(nameof(SubjectsDisplay));
-    OnPropertyChanged(nameof(DataVisible));
-};
-
-Bank.OnBankDataUpdated += (c) =>
-{
-    Explorable.SourceObsolete();
-    OnPropertyChanged(nameof(SubjectsDisplay));
-    OnPropertyChanged(nameof(DataVisible));
-};
-```
-
-```C#
-private IDataFilter NameOrdering = new PropOrder(nameof(FooModelDso.Name), typeof(FooModelDso));
-public IEnumerable<IDataFilter> GetFilters()
-{
-    return [NameOrdering];
-}
-```
 
