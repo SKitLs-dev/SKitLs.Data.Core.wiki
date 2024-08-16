@@ -1,6 +1,6 @@
 # Contents
 * [Class-Oriented Model](#Class-Oriented-Model) (v1.1+)
-* [Object-Oriented Model](#Object-Oriented-Model) (V1.0+)
+* [Object-Oriented Model](#Object-Oriented-Model) (v1.0+)
 
 
 # Class-Oriented Model
