@@ -15,6 +15,7 @@ The SKitLs.Data.Core library is designed to facilitate seamless data management 
   - [Subscribing to Updates](#Subscribing-to-Updates)
 - [Customizing ID Generation](#Customizing-ID-Generation)
 - [Explorable (Beta)](#Explorable-Beta)
+- [Code Example Sources](#Code-Example-Sources)
 
 
 # Key Concepts
@@ -68,48 +69,28 @@ public class TeacherModelDso : ModelDso<Guid>
 
 Set up the `DataManager` and the required data banks. Each data bank should be initialized with appropriate readers, writers, and ID generators.
 
+Note: since v1.1 class-oriented model is supported. See the [`DataManager` initialize examples](https://github.com/SKitLs-dev/SKitLs.Data.Core/wiki/DataManager-Code-Examples) to get all possible variants.
+
 ```C#
-public static IDataManager DataManager { get; private set; }
+var path = "core/data/";
+if (!Directory.Exists(path))
+    Directory.CreateDirectory(path);
+IDataManager dataManager = new DataManager("core/data/");
 
-public static long DefaultLongId { get; private set; } = -1;
+// Manual Declaration if Class-Oriented model is not being used.
+var subjectsBank = ...;
+var classesBank = ...;
+var teachersBank = ...;
 
-public static void Run()
-{
-    DataManager = new DataManager();
-    var path = "core/data/";
-    if (!Directory.Exists(path))
-        Directory.CreateDirectory(path);
+dataManager.Declare(subjectsBank);
+dataManager.Declare(classesBank);
+dataManager.Declare(teachersBank);
+```
 
-    var subjectsBank = new DataBank<long, SubjectModelDso>("Subjects", "Taught Subjects", DropStrategy.Disable)
-    {
-        Reader = new JsonReader<SubjectModelDso>(path + "subjects.json") { CreateNewFile = true },
-        Writer = new JsonWriter<SubjectModelDso, long>(path + "subjects.json"),
-        IdGenerator = new SolidLongIdGen(DefaultLongId),
-        NewInstanceGenerator = () => new SubjectModelDso(),
-    };
+After the `DataManager` was set up raise the `Initialize()` or `InitializeAsync()` method.
 
-    var classesBank = new DataBank<long, ClassModelDso>("Classes", "Classes, Groups, and Subgroups", DropStrategy.Disable)
-    {
-        Reader = new JsonReader<ClassModelDso>(path + "classes.json") { CreateNewFile = true },
-        Writer = new JsonWriter<ClassModelDso, long>(path + "classes.json"),
-        IdGenerator = new SolidLongIdGen(DefaultLongId),
-        NewInstanceGenerator = () => new ClassModelDso(),
-    };
-
-    var teachersBank = new DataBank<Guid, TeacherModelDso>("Teachers", "Teachers and Their Schedules", DropStrategy.Delete)
-    {
-        Reader = new JsonReader<TeacherModelDso>(path + "teachers.json") { CreateNewFile = true },
-        Writer = new JsonWriter<TeacherModelDso, Guid>(path + "teachers.json"),
-        IdGenerator = new GuidIdGenerator(),
-        NewInstanceGenerator = () => new TeacherModelDso(),
-    };
-
-    DataManager.Declare(subjectsBank);
-    DataManager.Declare(classesBank);
-    DataManager.Declare(teachersBank);
-
-    DataManager.Initialize();
-}
+```C#
+dataManager.Initialize();
 ```
 
 _[Back to contents](#Contents)_
@@ -250,3 +231,12 @@ public IEnumerable<IDataFilter> GetFilters()
     return [NameOrdering];
 }
 ```
+
+_[Back to contents](#Contents)_
+
+
+# Code Example Sources
+
+All the code examples source files could be found [here](https://github.com/SKitLs-dev/SKitLs.Data.Testet).
+
+_[Back to contents](#Contents)_
