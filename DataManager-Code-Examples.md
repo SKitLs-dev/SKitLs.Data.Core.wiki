@@ -7,6 +7,39 @@
 
 _**Note: required v1.1 or upper**_
 
+To use the class-oriented model, create your own class and inherit it from `DateManager`. For declaration, you can override the `InitializeDeclarations()` method. In addition, starting with version 1.1, some abbreviations in declarations are supported (`JsonBank()`, `EfBank`).
+
+```C#
+DataManager = new MyDataManager("core/data/");
+DataManager.Initialize();
+```
+
+```C#
+public class MyDataManager(string dataFolderPath) : DataManager(dataFolderPath)
+{
+    public override void InitializeDeclarations()
+    {
+        base.InitializeDeclarations();
+
+        var solid = new SolidLongIdGen(DefaultLongId);
+        var guid = new GuidIdGenerator();
+
+        // -> dataFolderPath/Subjects.json
+        var subjectsBank = JsonBank<long, SubjectModelDso>(solid, "Subjects", "Taught Subjects");
+        subjectsBank.OnBankDataUpdated += (count) =>
+        {
+            Console.WriteLine($"{count} subject(s) updated.");
+        };
+        JsonBank<long, ClassModelDso>(solid, "Classes", "Classes, Groups, and Subgroups", DropStrategy.Disable);
+        JsonBank<Guid, TeacherModelDso>(guid, "Teachers", "Teachers and Their Schedules", DropStrategy.Delete);
+
+        // >> Same for the ef
+        // EfBank<TId, TData>(context: , idGenerator: , dbName: , dbDescription: , dropStrategy: );
+    }
+}
+```
+
+
 _[Back to contents](#Contents)_
 
 
