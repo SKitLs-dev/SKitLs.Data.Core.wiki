@@ -7,7 +7,7 @@
 
 _**Note: required v1.1 or upper**_
 
-To use the class-oriented model, create your own class and inherit it from `DateManager`. For declaration, you can override the `InitializeDeclarations()` method. In addition, starting with version 1.1, some abbreviations in declarations are supported (`JsonBank()`, `EfBank()`).
+To use the class-oriented model, create your own class and inherit it from `DateManager`. For declaration, you can override the `InitializeDeclarations()` method. In addition, starting with version 1.1, some shortcuts in declarations are supported (`JsonBank()`, `EfBank()`).
 
 ```C#
 DataManager = new MyDataManager("core/data/");
