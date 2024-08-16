@@ -17,6 +17,8 @@ DataManager.Initialize();
 ```C#
 public class MyDataManager(string dataFolderPath) : DataManager(dataFolderPath)
 {
+    public static long DefaultLongId { get; private set; } = -1;
+
     public override void InitializeDeclarations()
     {
         base.InitializeDeclarations();
